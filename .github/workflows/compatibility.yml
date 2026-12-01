@@ -46,11 +46,11 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
-    - name: Set up JDK 21
+    - name: Set up JDK
       uses: actions/setup-java@v6
       with:
         distribution: 'temurin'
-        java-version: '21'
+        java-version: ${{ matrix.target == '2026-12' && '25' || '21' }}
         cache: 'maven'
     - name: Set up Maven
       uses: stCarolas/setup-maven@v5
